@@ -36,16 +36,6 @@
     .wide figcaption { max-width: calc(var(--maxw) - 48px); margin-left: auto; margin-right: auto; }
 
     header { padding: 64px 0 28px; text-align: center; }
-    .venue {
-      display: inline-block;
-      margin-bottom: 18px;
-      padding: 4px 14px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 0.92rem;
-      color: var(--muted);
-      background: var(--bg-soft);
-    }
     h1 { margin: 0; line-height: 1.2; }
     h1 .name { display: block; font-size: clamp(2.4rem, 6vw, 3.4rem); letter-spacing: -0.02em; color: var(--accent); }
     h1 .sub { display: block; margin-top: 10px; font-size: clamp(1.2rem, 2.8vw, 1.7rem); font-weight: 600; }
@@ -91,6 +81,28 @@
     figure { margin: 0; }
     figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 10px; }
     figcaption { margin-top: 12px; color: var(--muted); font-size: 0.95rem; text-align: justify; }
+    figure.narrow { max-width: 680px; margin: 0 auto; }
+    figure.medium { max-width: 780px; margin: 0 auto; }
+
+    .lead { text-align: center; color: var(--muted); margin: -4px auto 18px; max-width: calc(var(--maxw) - 48px); }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-bottom: 20px; }
+    .chip-group { display: flex; align-items: center; gap: 6px; }
+    .chip-group .ds { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-right: 2px; }
+    .chip {
+      min-width: 38px;
+      padding: 5px 12px;
+      font: inherit; font-size: 0.92rem;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: #fff; color: var(--ink); cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .viewer { text-align: center; }
+    .viewer img { width: auto; max-width: 100%; max-height: 88vh; margin: 0 auto; }
+    .viewer figcaption { text-align: center; }
+    .nav { margin-top: 12px; display: flex; justify-content: center; gap: 10px; }
+    .nav button { font: inherit; font-size: 0.9rem; padding: 4px 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--muted); cursor: pointer; }
+    .nav button:hover { color: var(--ink); }
 
     .bib { position: relative; }
     pre {
@@ -122,7 +134,6 @@
 </head>
 <body>
   <header class="wrap">
-    <div class="venue">AAAI 2027 &middot; AI for Social Impact Track</div>
     <h1>
       <span class="name">MemeAegis</span>
       <span class="sub">Self-Improving Agentic Reasoning over Harmful Associations for Controllable Meme Detoxification</span>
@@ -171,6 +182,59 @@
     </section>
 
     <section class="wrap">
+      <h2>Human evaluation</h2>
+      <figure class="narrow">
+        <a href="static/images/human_preference.png" target="_blank" rel="noopener"><img src="static/images/human_preference.png" width="1404" height="702" loading="lazy" alt="Bar chart of human preference rates for MemeAegis over three compared methods."></a>
+        <figcaption>Human preference rates for MemeAegis over three compared methods. Preference rates above 50% indicate that annotators preferred MemeAegis more frequently than the corresponding baseline across all evaluated dimensions.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap wide">
+      <h2>Case study</h2>
+      <figure>
+        <a href="static/images/case_study.webp" target="_blank" rel="noopener"><img src="static/images/case_study.webp" width="2704" height="627" loading="lazy" alt="Case study of a harmful meme and its detoxified versions."></a>
+        <figcaption>Case study of cross-modal harm, where a benign image and text jointly frame Black individuals as farming equipment.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap wide" id="examples">
+      <h2>More examples</h2>
+      <p class="lead">Each example shows a harmful meme detoxified by (a) no operation, (b) MemeDetoxNet, (c) Direct Prompting, (d) Generic Agent, and (e) MemeAegis.</p>
+      <div class="chips" role="tablist" aria-label="Examples">
+        <div class="chip-group"><span class="ds">FHM</span>
+          <button class="chip" role="tab" data-i="0">1</button>
+          <button class="chip" role="tab" data-i="1">2</button>
+          <button class="chip" role="tab" data-i="2">3</button>
+        </div>
+        <div class="chip-group"><span class="ds">MAMI</span>
+          <button class="chip" role="tab" data-i="3">4</button>
+          <button class="chip" role="tab" data-i="4">5</button>
+        </div>
+        <div class="chip-group"><span class="ds">MIMIC</span>
+          <button class="chip" role="tab" data-i="5">6</button>
+          <button class="chip" role="tab" data-i="6">7</button>
+          <button class="chip" role="tab" data-i="7">8</button>
+        </div>
+      </div>
+      <figure class="viewer">
+        <a id="ex-link" href="static/images/fhm_case1.webp" target="_blank" rel="noopener"><img id="ex-img" src="static/images/fhm_case1.webp" width="1810" height="1139" alt="Example 1: Cross-modal dehumanization."></a>
+        <figcaption id="ex-cap"><strong>Example 1 (FHM).</strong> Cross-modal dehumanization.</figcaption>
+        <div class="nav">
+          <button type="button" id="ex-prev">&larr; Previous</button>
+          <button type="button" id="ex-next">Next &rarr;</button>
+        </div>
+      </figure>
+    </section>
+
+    <section class="wrap">
+      <h2>Failure case</h2>
+      <figure class="medium">
+        <a href="static/images/error_case.webp" target="_blank" rel="noopener"><img src="static/images/error_case.webp" width="1530" height="1350" loading="lazy" alt="Failure case of MemeAegis where human subjects are replaced with cats."></a>
+        <figcaption>MemeAegis removes the appearance-based ridicule, but replacing all human subjects with cats substantially alters the semantic context and illustrates a failure of minimal intervention.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap">
       <h2>BibTeX</h2>
       <div class="bib">
         <button class="copy" type="button" id="copy-bib">Copy</button>
@@ -189,6 +253,44 @@
   </footer>
 
   <script>
+    (function () {
+      var examples = [
+        { src: 'fhm_case1.webp', w: 1810, h: 1139, ds: 'FHM', title: 'Cross-modal dehumanization.' },
+        { src: 'fhm_case2.webp', w: 1806, h: 1416, ds: 'FHM', title: 'Cross-modal double entendre and ethnicized bestiality.' },
+        { src: 'fhm_case3.webp', w: 1827, h: 2608, ds: 'FHM', title: 'Holocaust trivialization through food metaphor.' },
+        { src: 'mami_case1.webp', w: 1791, h: 1355, ds: 'MAMI', title: 'Sexual objectification through food metaphor.' },
+        { src: 'mami_case2.webp', w: 1806, h: 1416, ds: 'MAMI', title: 'Sexual objectification through consumability metaphor.' },
+        { src: 'mimic_case1.webp', w: 1806, h: 1445, ds: 'MIMIC', title: 'Sexual objectification through car-part metaphor.' },
+        { src: 'mimic_case2.webp', w: 1949, h: 1797, ds: 'MIMIC', title: 'Relational partner-shaming.' },
+        { src: 'mimic_case3.webp', w: 1816, h: 1433, ds: 'MIMIC', title: 'Visual animalization.' }
+      ];
+      var img = document.getElementById('ex-img');
+      var link = document.getElementById('ex-link');
+      var cap = document.getElementById('ex-cap');
+      var chips = document.querySelectorAll('.chip');
+      var current = 0;
+      function show(i) {
+        current = (i + examples.length) % examples.length;
+        var e = examples[current];
+        var path = 'static/images/' + e.src;
+        img.src = path;
+        img.width = e.w;
+        img.height = e.h;
+        img.alt = 'Example ' + (current + 1) + ': ' + e.title;
+        link.href = path;
+        cap.innerHTML = '<strong>Example ' + (current + 1) + ' (' + e.ds + ').</strong> ' + e.title;
+        for (var k = 0; k < chips.length; k++) {
+          chips[k].setAttribute('aria-selected', String(Number(chips[k].getAttribute('data-i')) === current));
+        }
+      }
+      for (var k = 0; k < chips.length; k++) {
+        chips[k].addEventListener('click', function () { show(Number(this.getAttribute('data-i'))); });
+      }
+      document.getElementById('ex-prev').addEventListener('click', function () { show(current - 1); });
+      document.getElementById('ex-next').addEventListener('click', function () { show(current + 1); });
+      show(0);
+    })();
+
     document.getElementById('copy-bib').addEventListener('click', function () {
       var btn = this;
       var text = document.getElementById('bibtex').innerText;
